@@ -55,24 +55,26 @@ spec, same messages where known) rather than copied from the backup:
   view-only reading — catalog edits are also blocked while the window
   is closed. Staff/profile/settings actions were already ungated for
   suspension/expiry and stay ungated, as before.
-- **Navy palette 2** (`client/src/theme.css`, Muhammad's own
-  palette, 2026-11-09, supersedes the bold and vibrant palette):
-  very dark navy `#0b132b` background with `#1c2541` navy panels
-  (`#253052` lighter tint) and `#3a506b` steel-blue borders; pale
-  cream `#f4d6b0` text, muted `#cbb493`; light blue `#5bc0de`
-  buttons/tabs with dark navy `#0b132b` text, `#3aa5cf` on hover;
-  orange `#d97706` highlight (cart total, "Step 2" and plan
-  "Current" badges) — also the only amber, used for genuine
-  warnings (dues, expiry, low stock, not-started/expired banners,
-  product-limit notices), so no second amber exists; steel blue
-  `#3a506b` secondary accent ("Step 1" pill, white text). Plus
-  Jakarta Sans display font, Inter body, 8px radius. Dark mode uses
-  a deeper navy `#070f22` with the same light-blue / orange
-  accents (hand-adapted). Red `#f87171` stays for suspended/errors.
-  No bold green, burnt orange, yellow, mauve or peach token — and no
-  old navy, cyan, indigo, emerald, blue or gold token — remains in
-  the theme or the built CSS. Design source: Muhammad's navy
-  palette image; see `NAVY-PALETTE-2-NOTES.md`.
+- **Bold palette** (`client/src/theme.css`, Muhammad's own palette,
+  2026-12-01, supersedes navy palette 2): white `#FFFFFF` background,
+  black `#000000` ink and header band, orange `#FF5722` action color
+  (primary buttons, prices, totals, active tabs — black buttons turn
+  orange on hover), amber `#FFC107` highlight (stat-card top bars,
+  package banners, badges, the dues figure on the black header),
+  grey `#9E9E9E` borders and secondary labels. Amber and orange sit
+  on black or carry black text wherever they are fills; amber text on
+  white uses a deepened `#7A5B00` (`--amber-ink`) so nothing goes low
+  contrast. Black header band with white business name, amber
+  Today's-sales, orange dues, and an orange→amber→orange stripe;
+  orange login tabs and submit buttons; thick orange/amber/black/grey
+  top bars on dashboard and money cards; solid amber package banners
+  with black text. Archivo display font, system-ui body, 14px radius.
+  The same palette is used in both system modes. Red `#D32F2F` stays
+  for suspended/errors. No navy, cyan, indigo, emerald, blue or gold
+  token — and no bold green, burnt orange, yellow, mauve or peach
+  token — remains in the theme or the built CSS. Design source:
+  Muhammad's palette image (2026-12-01); see `RESTOCK-NOTES.md`
+  (2026-12-01 update).
 - **Receipt** (`ReceiptModal` in `client/src/App.tsx`, 2026-11-09):
   the printed receipt now shows the signed-in business's own name
   large and bold at the top (from `state.settings.businessName` —
@@ -86,7 +88,7 @@ spec, same messages where known) rather than copied from the backup:
   footer. Printing is receipt-only: the print stylesheet hides the
   rest of the app, prints black-on-white (no dark backgrounds),
   centred at 80mm so it fits a thermal roll and A4. On screen the
-  receipt keeps the navy palette. See `NAVY-PALETTE-2-NOTES.md`
+  receipt uses the app palette. See `NAVY-PALETTE-2-NOTES.md`
   (incl. the virtual-printer print check). Print fix 2026-11-09:
   the receipt lives inside the modal overlay (`position: fixed`),
   and fixed boxes repeat on every printed page in Chromium — the
@@ -201,7 +203,7 @@ stock-in / collections / supplier payments while view still works,
 today-covering window allows, ended window blocks, single-day today
 window allows, end-before-start and bad dates rejected, owner
 date-setting refused, window clear restores selling, suspend still works
-alongside) and theme tokens (navy palette 2 — very dark navy / light blue / orange, no bold green, orange, yellow, mauve or peach, no old navy, cyan, indigo, emerald, blue or gold left)
+alongside) and theme tokens (bold palette — white / black / orange #FF5722 / amber #FFC107 / grey #9E9E9E, no navy, cyan, indigo, emerald, blue or gold left)
 — plus forgot password (no-key request errors with no code row, generic
 message for unknown usernames, Super Admin / no-email errors, wrong /
 cross-user / used / expired codes refused, 5 wrong attempts void the code,
@@ -213,9 +215,16 @@ product picture blob, `getSetupStatus` false, admin session dead, Super
 Admin setup works again) — plus restock (500 → +500 → 1000 with the
 stock-in row checked: no supplier, notes "Restock", cost 0, paid 0;
 low-stock lift 3 → +10 → 13; supplier restock +100 @ 60 cash 2000:
-purchased 7500, paid 2900, due 4600; refusals for 0 / negative /
-fractional quantity, missing product, missing supplier, hidden product,
-and cashier restock refused). Full detail in `FORGOT-PASSWORD-WIPE-NOTES.md` and `RESTOCK-NOTES.md`.
+purchased 7500, paid 2900, due 4600; refusals for 0 / negative,
+missing product, missing supplier, hidden product,
+and cashier restock refused) — plus restock prices + units
+(2026-12-01: Stock In and the Products-tab Restock dialog ask for the
+updated buy price and sell price on every restock; quantities can be
+entered in pieces, packs, grams, kg, litres, ml and more and are
+auto-converted to the product's stock unit — 25,000 g adds exactly
+25 kg, 4 cartons × 24 pieces adds 96 pcs; fractional restock is now
+accepted where a conversion lands on one; the history records how the
+goods arrived and which sell price was set). Full detail in `FORGOT-PASSWORD-WIPE-NOTES.md` and `RESTOCK-NOTES.md`.
 
 ## What could NOT be preserved exactly — read before deploying
 
