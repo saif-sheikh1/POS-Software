@@ -285,3 +285,16 @@ package-date data were preserved; migration
 columns and backfills `starts_at`/`expires_at` from the legacy
 `package_start`/`package_end`. Verified locally by
 `scripts/verify-gst-delete-20261223.ts` (27 checks, scratch DB).
+
+## 2026-12-23 update (premium employee profiles)
+
+Employees tab (premium/Pro feature; trial keeps full access): the owner
+adds employee profiles (name, phone, role, notes), edits/deactivates them,
+and sees a per-employee report (orders, sales, today, last order, order
+list). At order punching, when active employees exist, selecting the
+employee the order came from is required; the order is stored against that
+employee (id + name snapshot, migration `0011_employees`). Orders and
+Invoices can be filtered by employee; the slip shows the employee.
+Employees with tracked orders cannot be deleted (deactivate instead).
+Verified locally by `scripts/verify-employees-20261223.ts` (36 checks,
+scratch DB) plus the GST/delete regression (27 checks).
