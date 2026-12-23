@@ -270,3 +270,18 @@ goods arrived and which sell price was set). Full detail in `FORGOT-PASSWORD-WIP
   day granularity locally, not by a faked clock (see the verify section
   note); the 10th–15th example from the artifact build was not re-run
   live.
+
+## 2026-12-23 update (GST, Sales Tax Invoice, deletes, customer search)
+
+Ported the current artifact build to this Vercel form and deployed it:
+two slips (receipt + Sales Tax Invoice with supplier/buyer STRN/NTN, PO No,
+HS code), GST 18% added / shown-only / off at punching, Invoices tab,
+owner Delete-all-data (DELETE + password, profile/login kept), Super Admin
+delete single profile (name + DELETE + admin password), fast login with no
+black guiding border, and customer search with Walk-in customer pinned at
+the top of a scrollable list. Live-only forgot-password, restock and
+package-date data were preserved; migration
+`0010_gst_sales_tax_invoice_and_access_start.sql` adds the GST/invoice
+columns and backfills `starts_at`/`expires_at` from the legacy
+`package_start`/`package_end`. Verified locally by
+`scripts/verify-gst-delete-20261223.ts` (27 checks, scratch DB).
