@@ -298,3 +298,54 @@ Invoices can be filtered by employee; the slip shows the employee.
 Employees with tracked orders cannot be deleted (deactivate instead).
 Verified locally by `scripts/verify-employees-20261223.ts` (36 checks,
 scratch DB) plus the GST/delete regression (27 checks).
+
+## 2026-12-23 update (discount show/hide, bonus/free qty, product report)
+
+Discount show/hide: when a discount is entered at punching, buttons ask
+"Show discount on invoice" / "Do not show on invoice" (migration
+`0012_discount_show_on_invoice`, `orders.show_discount`, default show).
+Hidden discounts still apply to totals/GST and stay in owner records/P&L,
+but no discount line/note prints on the receipt slip or Sales Tax Invoice
+(slip subtotal then shows the after-discount figure). Verified by
+`scripts/verify-discount-invoice-20261223.ts` (9 checks) + live test shop.
+
+Bonus/free quantity: each cart line has a "Bonus / free qty" input
+(buy 10 get 1 free; migration `0013_bonus_quantity`,
+`order_items.bonus_quantity`). Bonus is charged Rs 0, deducted from stock
+(paid + bonus stock-checked together), restocked on return, shown as a
+BONUS/FREE Rs 0 line on the slip and Sales Tax Invoice, and costed in
+COGS/P&L. Reports tab adds a Single product sales report (product picker
++ optional date range: sold qty, bonus qty, total qty out, sales amount,
+date-by-date order rows) and Profit by product shows bonus qty. Verified
+by `scripts/verify-bonus-product-report-20261223.ts` (14 checks).
+
+## 2026-12-24 update (employee credit dues)
+
+Credit dues now show in the profile of the employee who brought the
+order: each employee card shows "Credit dues to collect" total and a
+list (customer, phone, order, bill, paid, remaining due) with a
+"Mark collected" button (cash/online/split, partial allowed).
+Collecting records a normal customer ledger payment noted "Collected
+by <employee> for order #<id>", so customer due, order balance and
+employee dues update together. Later collections are allocated
+oldest-order-first per customer, so a payment received from the
+Customers tab also reduces the right employee's dues. Order
+`dueAmount` is now the remaining balance after collections, not the
+original credit. Guards: wrong employee, over-collect, double-collect,
+returned order, cross-shop and cashier all refused. Verified by
+`scripts/verify-employee-dues-20261224.ts` (31 checks, scratch DB)
+plus employees/bonus/discount/GST regressions (86 checks).
+
+## 2026-12-24 update (customer + employee ledgers)
+
+Customer ledger (Customers tab → Ledger / customer profile) and employee
+ledger (Employees tab → Ledger on each employee): date-wise entries with
+Debit, Credit and running Balance, plus total debit/credit. Customer:
+Debit = bill, Credit = paid at punching + later payments, Balance = due
+still owed. Employee: Debit = order brought, Credit = paid at punching +
+dues collected, Balance = credit dues still to collect. Later customer
+payments allocate oldest-order-first, so Customers-tab payments credit the
+right employee. Returned orders show reversed. Ledgers are computed
+server-side from full history (no migration). Verified by
+`scripts/verify-ledgers-20261224.ts` (23 checks) plus dues/employees/
+bonus/discount/GST regressions (117 checks).
