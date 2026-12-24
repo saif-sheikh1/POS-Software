@@ -349,3 +349,16 @@ right employee. Returned orders show reversed. Ledgers are computed
 server-side from full history (no migration). Verified by
 `scripts/verify-ledgers-20261224.ts` (23 checks) plus dues/employees/
 bonus/discount/GST regressions (117 checks).
+
+## 2026-12-24 update (downloadable ledgers)
+
+Customer and employee ledgers are now downloadable from the ledger view:
+"Download PDF / Print" opens a clean printable ledger page (shop name,
+party name/phone/address or role, date-wise Debit/Credit/Balance,
+total debit, total credit, final balance, signature line) and triggers
+the print dialog for Save-as-PDF or paper; if the browser blocks the
+popup, the same page downloads as an HTML file to open/share/print.
+"Download CSV / Excel" saves a CSV (opens in Excel) with the same
+entries oldest-first, totals and final balance. Client-only change, no
+migration. Verified by typecheck, client build, and the ledger
+regression script.
