@@ -362,3 +362,35 @@ popup, the same page downloads as an HTML file to open/share/print.
 entries oldest-first, totals and final balance. Client-only change, no
 migration. Verified by typecheck, client build, and the ledger
 regression script.
+
+## 2026-12-25 update (custom order date + prominent bonus/free qty)
+
+Bonus/free qty was already in the live bundle but only appeared as a small
+grey field after a product was added to the bill, so it was easy to miss.
+It is now a prominent orange/amber **Bonus / free qty** box on every bill
+line (bold label, − / +1 FREE buttons, "FREE — Rs 0" hint), the Current
+bill header explains where it is, the empty-bill hint mentions it, and the
+product tile badge shows `qty+bonus free`. Charging/stock/slip behaviour
+is unchanged (Rs 0, stock deducted, BONUS/FREE line on slip + Sales Tax
+Invoice).
+
+Custom order date at punching: the Current bill now has an **Order date
+(custom date)** picker at the top, defaulting to today (Pakistan date).
+Any past or future date can be picked; `punchOrder` accepts `orderDate`
+(YYYY-MM-DD, validated server-side, invalid dates refused) and stores it
+on `orders.created_at` at 12:00 PKT on the chosen day (07:00 UTC), so the
+PKT date, UTC date and printed invoice date all agree with no timezone
+shift. Picking today (or sending no date) keeps the real punch time.
+Because the order date itself moves, everything follows it: orders/
+invoices list, slip + Sales Tax Invoice date, customer and employee
+ledgers (paid-at-punching credit is dated the custom date; later
+collections keep their actual date), P&L per day/week/month, period
+summaries (today / last 7 days / this month exclude backdated and
+future-dated orders; all-time includes them), today's sales, employee
+today/dues, and the single-product report date filter. Shop calendar
+dates are now computed in Pakistan time throughout (the server runs in
+UTC), and due allocation is oldest-order-date-first. No migration.
+Verified by `scripts/verify-custom-date-bonus-20261225.ts` (45 checks:
+backdated 2026-11-15 credit Rs 1,000 with 1 bonus, future 2027-01-04
+Rs 200 with 1 bonus, today/no-date, ledgers, periods, invalid dates)
+plus bonus/discount/GST/employees/dues/ledgers regressions (140 checks).
