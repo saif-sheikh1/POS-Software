@@ -394,3 +394,21 @@ Verified by `scripts/verify-custom-date-bonus-20261225.ts` (45 checks:
 backdated 2026-11-15 credit Rs 1,000 with 1 bonus, future 2027-01-04
 Rs 200 with 1 bonus, today/no-date, ledgers, periods, invalid dates)
 plus bonus/discount/GST/employees/dues/ledgers regressions (140 checks).
+
+## 2026-12-25 update (bonus + order-date boxes: subtle, mobile-responsive)
+
+Owner feedback on the prominent version above: too much highlight and not
+responsive on mobile. Both boxes are now subtle — thin 1px grey border,
+faint grey fill, slim orange left edge, normal-weight labels, no amber
+wash or thick black border. Mobile layout (checked at 360/390/430px in a
+real Chromium against a local test shop, no horizontal overflow): the
+bonus box puts its label on its own row, then a fixed grid of 44px −
+button, flexible qty field and +1 free button; the order-date field and
+"Back to today" stack full-width under 400px and sit side by side above
+it; every control is a ≥44px tap target (Chrome ignores `height` on
+native date fields, so min-height carries it). Bill padding tightens on
+phones. Behaviour is unchanged: bonus Rs 0 with stock deducted, custom
+date stored at noon PKT — re-verified by
+`scripts/verify-custom-date-bonus-20261225.ts` (45 checks) and a local
+backdated punch with 3 bonus (stock 50 → 46, today sales Rs 0). Client
+and CSS only, no migration.
