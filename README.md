@@ -412,3 +412,26 @@ date stored at noon PKT — re-verified by
 `scripts/verify-custom-date-bonus-20261225.ts` (45 checks) and a local
 backdated punch with 3 bonus (stock 50 → 46, today sales Rs 0). Client
 and CSS only, no migration.
+
+## 2026-12-26 update (customer reset, keyboard search, low/out of stock)
+
+After a punch the bill resets to the defaults — customer back to
+Walk-in (no customer selected), employee unselected, searches cleared —
+so the previous bill's customer never carries into the next invoice.
+Stale customer/employee selections (deleted/deactivated mid-bill) also
+fall back to the default. Every search list is keyboard-selectable:
+ArrowDown/ArrowUp move the highlighted row, Enter selects it, Escape
+clears — POS product search (skips out-of-stock rows), POS customer
+picker, Suppliers tab and Customers tab (Enter opens the profile),
+Products tab (Enter edits), Invoices search (Enter opens the slip).
+Mouse/tap selection is unchanged. Stock status is now explicit
+everywhere a product is picked: remaining quantity, "Low stock — only
+X left (alert at Y)" at the product's own alert quantity (editable in
+Products → Edit and now also in Add Items, default 5), and "Out of
+stock" at zero. Out-of-stock (or fully-in-bill) products are disabled
+on tiles/search and refused client- and server-side; the server also
+merges duplicate product lines before the stock check and refuses
+hidden products, so stock can never be driven below zero. Bill lines
+show stock left after the bill with low/last-stock warnings. Verified
+by `scripts/verify-stock-reset-keyboard-20261226.ts` (21 checks) plus
+custom-date/bonus (45) and bonus (14) regressions; typecheck clean.
